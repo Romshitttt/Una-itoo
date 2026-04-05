@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Corazón interactivo</title>
+<style>
+    body {
+        text-align: center;
+        font-family: Arial;
+        background: #ffe6e6;
+    }
+
+    #corazon {
+        font-size: 60px;
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+
+    #texto {
+        font-size: 24px;
+        margin-bottom: 10px;
+        color: #cc0000;
+        animation: latido 1s infinite;
+    }
+
+    @keyframes latido {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+
+    #contenido {
+        display: none;
+        margin-top: 20px;
+    }
+
+    img {
+        width: 200px;
+        margin: 10px;
+        border-radius: 15px;
+    }
+</style>
+</head>
+<body>
+
+<h2 id="texto">Tócame ❤️</h2>
+
+<div id="corazon">❤️</div>
+
+<div id="contenido">
+    <h2>💖 Para vos 💖</h2>
+    <p>Sos muy especial para mí</p>
+    <p>Gracias por estar siempre</p>
+    <p>Te quiero muchísimo ❤️</p>
+
+    <img src="https://picsum.photos/200?1">
+    <img src="https://picsum.photos/200?2">
+    <img src="https://picsum.photos/200?3">
+</div>
+
+<script>
+let contador = 0;
+const maxClicks = 12;
+const corazon = document.getElementById("corazon");
+const contenido = document.getElementById("contenido");
+const texto = document.getElementById("texto");
+
+corazon.addEventListener("click", () => {
+    contador++;
+
+    let escala = 1 + (contador * 0.2);
+    corazon.style.transform = `scale(${escala})`;
+
+    if (contador >= maxClicks) {
+        contenido.style.display = "block";
+        corazon.style.display = "none";
+        texto.style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>
